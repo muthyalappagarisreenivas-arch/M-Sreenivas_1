@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<!-- saved from url=(0028)https://dbfiddle.uk/u5soptKA -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>.ͼ1.cm-focused {outline: 1px dotted #212121;}
+.ͼ1 {position: relative !important; box-sizing: border-box; display: flex !important; flex-direction: column;}
+.ͼ1 .cm-scroller {display: flex !important; align-items: flex-start !important; font-family: monospace; line-height: 1.4; height: 100%; overflow-x: auto; position: relative; z-index: 0; overflow-anchor: none;}
+.ͼ1 .cm-content[contenteditable=true] {-webkit-user-modify: read-write-plaintext-only;}
+.ͼ1 .cm-content {margin: 0; flex-grow: 2; flex-shrink: 0; display: block; white-space: pre; word-wrap: normal; box-sizing: border-box; min-height: 100%; padding: 4px 0; outline: none;}
+.ͼ1 .cm-lineWrapping {white-space: pre-wrap; white-space: break-spaces; word-break: break-word; overflow-wrap: anywhere; flex-shrink: 1;}
+.ͼ2 .cm-content {caret-color: black;}
+.ͼ3 .cm-content {caret-color: white;}
+.ͼ1 .cm-line {display: block; padding: 0 2px 0 6px;}
+.ͼ1 .cm-layer > * {position: absolute;}
+.ͼ1 .cm-layer {position: absolute; left: 0; top: 0; contain: size style;}
+.ͼ2 .cm-selectionBackground {background: #d9d9d9;}
+.ͼ3 .cm-selectionBackground {background: #222;}
+.ͼ2.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {background: #d7d4f0;}
+.ͼ3.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {background: #233;}
+.ͼ1 .cm-cursorLayer {pointer-events: none;}
+.ͼ1.cm-focused > .cm-scroller > .cm-cursorLayer {animation: steps(1) cm-blink 1.2s infinite;}
+@keyframes cm-blink {50% {opacity: 0;}}
+@keyframes cm-blink2 {50% {opacity: 0;}}
+.ͼ1 .cm-cursor, .ͼ1 .cm-dropCursor {border-left: 1.2px solid black; margin-left: -0.6px; pointer-events: none;}
+.ͼ1 .cm-cursor {display: none;}
+.ͼ3 .cm-cursor {border-left-color: #ddd;}
+.ͼ1 .cm-dropCursor {position: absolute;}
+.ͼ1.cm-focused > .cm-scroller > .cm-cursorLayer .cm-cursor {display: block;}
+.ͼ1 .cm-iso {unicode-bidi: isolate;}
+.ͼ1 .cm-announced {position: fixed; top: -10000px;}
+@media print {.ͼ1 .cm-announced {display: none;}}
+.ͼ2 .cm-activeLine {background-color: #cceeff44;}
+.ͼ3 .cm-activeLine {background-color: #99eeff33;}
+.ͼ2 .cm-specialChar {color: red;}
+.ͼ3 .cm-specialChar {color: #f78;}
+.ͼ1 .cm-gutters {flex-shrink: 0; display: flex; height: 100%; box-sizing: border-box; inset-inline-start: 0; z-index: 200;}
+.ͼ2 .cm-gutters {background-color: #f5f5f5; color: #6c6c6c; border-right: 1px solid #ddd;}
+.ͼ3 .cm-gutters {background-color: #333338; color: #ccc;}
+.ͼ1 .cm-gutter {display: flex !important; flex-direction: column; flex-shrink: 0; box-sizing: border-box; min-height: 100%; overflow: hidden;}
+.ͼ1 .cm-gutterElement {box-sizing: border-box;}
+.ͼ1 .cm-lineNumbers .cm-gutterElement {padding: 0 3px 0 5px; min-width: 20px; text-align: right; white-space: nowrap;}
+.ͼ2 .cm-activeLineGutter {background-color: #e2f2ff;}
+.ͼ3 .cm-activeLineGutter {background-color: #222227;}
+.ͼ1 .cm-panels {box-sizing: border-box; position: sticky; left: 0; right: 0; z-index: 300;}
+.ͼ2 .cm-panels {background-color: #f5f5f5; color: black;}
+.ͼ2 .cm-panels-top {border-bottom: 1px solid #ddd;}
+.ͼ2 .cm-panels-bottom {border-top: 1px solid #ddd;}
+.ͼ3 .cm-panels {background-color: #333338; color: white;}
+.ͼ1 .cm-tab {display: inline-block; overflow: hidden; vertical-align: bottom;}
+.ͼ1 .cm-widgetBuffer {vertical-align: text-top; height: 1em; width: 0; display: inline;}
+.ͼ1 .cm-placeholder {color: #888; display: inline-block; vertical-align: top;}
+.ͼ1 .cm-highlightSpace {background-image: radial-gradient(circle at 50% 55%, #aaa 20%, transparent 5%); background-position: center;}
+.ͼ1 .cm-highlightTab {background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="20"><path stroke="%23888" stroke-width="1" fill="none" d="M1 10H196L190 5M190 15L196 10M197 4L197 16"/></svg>'); background-size: auto 100%; background-position: right 90%; background-repeat: no-repeat;}
+.ͼ1 .cm-trailingSpace {background-color: #ff332255;}
+.ͼ1 .cm-button {vertical-align: middle; color: inherit; font-size: 70%; padding: .2em 1em; border-radius: 1px;}
+.ͼ2 .cm-button:active {background-image: linear-gradient(#b4b4b4, #d0d3d6);}
+.ͼ2 .cm-button {background-image: linear-gradient(#eff1f5, #d9d9df); border: 1px solid #888;}
+.ͼ3 .cm-button:active {background-image: linear-gradient(#111, #333);}
+.ͼ3 .cm-button {background-image: linear-gradient(#393939, #111); border: 1px solid #888;}
+.ͼ1 .cm-textfield {vertical-align: middle; color: inherit; font-size: 70%; border: 1px solid silver; padding: .2em .5em;}
+.ͼ2 .cm-textfield {background-color: white;}
+.ͼ3 .cm-textfield {border: 1px solid #555; background-color: inherit;}
+.ͼ1 .cm-selectionMatch {background-color: #99ff7780;}
+.ͼ1 .cm-searchMatch .cm-selectionMatch {background-color: transparent;}
+.ͼ1.cm-focused .cm-matchingBracket {background-color: #328c8252;}
+.ͼ1.cm-focused .cm-nonmatchingBracket {background-color: #bb555544;}
+.ͼ1 .cm-foldPlaceholder {background-color: #eee; border: 1px solid #ddd; color: #888; border-radius: .2em; margin: 0 1px; padding: 0 1px; cursor: pointer;}
+.ͼ1 .cm-foldGutter span {padding: 0 1px; cursor: pointer;}
+.ͼ5 {color: #404740;}
+.ͼ6 {text-decoration: underline;}
+.ͼ7 {text-decoration: underline; font-weight: bold;}
+.ͼ8 {font-style: italic;}
+.ͼ9 {font-weight: bold;}
+.ͼa {text-decoration: line-through;}
+.ͼb {color: #708;}
+.ͼc {color: #219;}
+.ͼd {color: #164;}
+.ͼe {color: #a11;}
+.ͼf {color: #e40;}
+.ͼg {color: #00f;}
+.ͼh {color: #30a;}
+.ͼi {color: #085;}
+.ͼj {color: #167;}
+.ͼk {color: #256;}
+.ͼl {color: #00c;}
+.ͼm {color: #940;}
+.ͼn {color: #f00;}
+.ͼ4 .cm-line ::selection, .ͼ4 .cm-line::selection {background-color: transparent !important;}
+.ͼ4 .cm-line {caret-color: transparent !important;}
+.ͼ4 .cm-content :focus::selection, .ͼ4 .cm-content :focus ::selection {background-color: Highlight !important;}
+.ͼ4 .cm-content :focus {caret-color: initial !important;}
+.ͼ4 .cm-content {caret-color: transparent !important;}
+</style>
+  <title>MySQL 8.0 | db&lt;&gt;fiddle</title>
+  <meta name="description" content="a free online environment to experiment with SQL and other code">
+  <meta property="og:title" content="MySQL 8.0">
+  <meta property="og:description" content="
+
+
+
+
+&gt; ``` status
+&gt; Records: 2  Duplicates: 0  Warnings: 0
+&gt; ```
+
+
+&gt; ``` status
+&gt; Records: 2  Duplicates: 0  Warnings: 0
+&gt; ```
+
+
+&gt; ``` status
+&gt; Records: 3  Duplicates: 0  Warnings: 0
+&gt; ```
+
+
+&gt; ``` status
+&gt; Records: 3  Duplicates: 0  Warnings: 0
+&gt; ```
+
+| sales\_channel | total\_revenue |
+|:--------------|--------------:|
+| online | 12000 |
+| offline | 3000 |
+
+| uid | name | total\_spent |
+|:----|:-----|------------:|
+| u1 | John | 12000 |
+| u2 | Sam | 3000 |
+
+| month | total\_revenue | total\_expense | profit |
+|------:|--------------:|--------------:|-------:|
+| 11 | 15000 | 6000 | 9000 |
+
+| city | cid | profit | rnk |
+|:-----|:----|-------:|----:|
+| Bangalore | c2 | 4000 | 1 |
+| Hyderabad | c1 | 10000 | 1 |
+
+| state | cid | profit | rnk |
+|:------|:----|-------:|----:|
+
+">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="https://dbfiddle.uk/static/favicon.71f8e287.ico">
+  <link href="./2_files/reset.c4a60be7.css" rel="stylesheet">
+  <link href="./2_files/global.2531dfe9.css" rel="stylesheet">
+  <link href="./2_files/fiddle.270ea80c.css" rel="stylesheet">
+  <link href="./2_files/qp.8db7ca63.css" rel="stylesheet">
+  <script src="./2_files/codemirror.dad49f37.js.download" defer=""></script>
+  <script src="./2_files/qp.ea500846.js.download" defer=""></script>
+  <script src="./2_files/fiddle.10b8d2b1.js.download" defer=""></script>
+  <template></template>
+</head>
+<body>
+  <svg>
+    <defs>
+      <symbol id="plus" viewBox="0 0 10000 16" preserveAspectRatio="xMinYMid slice">
+        <title>add batch</title>
+        <rect x="0.5" y="0.5" width="15" height="15" ry="3" rx="3" stroke="black" fill-opacity="0"></rect>
+        <line x1="8" y1="3.5" x2="8" y2="12.5" stroke="black" stroke-width="1.5"></line>
+        <line x1="3.5" y1="8" x2="12.5" y2="8" stroke="black" stroke-width="1.5"></line>
+        <line x1="16" y1="8" x2="10000" y2="8" stroke="black"></line>
+      </symbol>
+      <symbol id="hamburger" viewBox="0 0 16 16">
+        <line x1="4" y1="4.5" x2="12" y2="4.5" stroke="black" stroke-width="1.5"></line>
+        <line x1="4" y1="8" x2="12" y2="8" stroke="black" stroke-width="1.5"></line>
+        <line x1="4" y1="11.5" x2="12" y2="11.5" stroke="black" stroke-width="1.5"></line>
+      </symbol>
+      <symbol id="remove" viewBox="0 0 16 16">
+        <title>remove batch</title>
+        <rect x="0.5" y="0.5" width="15" height="15" ry="3" rx="3" stroke="black" fill-opacity="0"></rect>
+        <path d="M 12 4.5 L 11 12.5 L 5 12.5 L 4 4.5 Z" stroke="black" stroke-width="1.5" stroke-linejoin="round" fill-opacity="0"></path>
+        <line x1="7" y1="3.5" x2="9" y2="3.5" stroke="black" stroke-width="1.5"></line>
+        <line x1="6.5" y1="11.5" x2="6" y2="6.5" stroke="black" stroke-width="0.5"></line>
+        <line x1="8" y1="11.5" x2="8" y2="6.5" stroke="black" stroke-width="0.5"></line>
+        <line x1="9.5" y1="11.5" x2="10" y2="6.5" stroke="black" stroke-width="0.5"></line>
+      </symbol>
+      <symbol id="split" viewBox="0 0 16 16">
+        <title>split batch</title>
+        <rect x="0.5" y="0.5" width="15" height="15" ry="3" rx="3" stroke="black" fill-opacity="0"></rect>
+        <line x1="3.5" y1="4.5" x2="12" y2="4.5" stroke="black" stroke-width="1.5"></line>
+        <line x1="7" y1="8" x2="12" y2="8" stroke="black" stroke-width="1.5"></line>
+        <line x1="7" y1="11.5" x2="12" y2="11.5" stroke="black" stroke-width="1.5"></line>
+        <line x1="7" y1="4.5" x2="7" y2="11.5" stroke="black" stroke-width="1.5"></line>
+      </symbol>
+      <symbol id="comment" viewBox="0 0 16 16">
+        <title>comment selection</title>
+        <rect x="0.5" y="0.5" width="15" height="15" ry="3" rx="3" stroke="black" fill-opacity="0"></rect>
+      </symbol>
+      <symbol id="show" viewBox="0 0 10000 16" preserveAspectRatio="xMinYMid slice">
+        <title>show hidden batches</title>
+        <rect x="0.5" y="0.5" width="15" height="15" ry="3" rx="3" stroke="black" fill-opacity="0"></rect>
+        <path d="M 3 8 A 5.5 5.5 0 0 1 13 8 M 13 8 A 5.5 5.5 0 0 1 3 8" stroke="black" stroke-width="1.5" fill-opacity="0"></path>
+        <circle cx="8" cy="8" r="1.5" stroke="black" fill-opacity="0"></circle>
+        <line x1="16" y1="8" x2="10000" y2="8" stroke="black"></line>
+      </symbol>
+      <symbol id="hide" viewBox="0 0 16 16">
+        <title>hide batch</title>
+        <rect x="0.5" y="0.5" width="15" height="15" ry="3" rx="3" stroke="black" fill-opacity="0"></rect>
+        <path d="M 3 8 A 5.5 5.5 0 0 1 13 8 M 13 8 A 5.5 5.5 0 0 1 3 8" stroke="black" stroke-width="1.5" fill-opacity="0"></path>
+        <circle cx="8" cy="8" r="1.5" stroke="black" fill-opacity="0"></circle>
+        <line x1="13" y1="3" x2="3" y2="13" stroke-width="2" stroke="white"></line>
+        <line x1="12.5" y1="3.5" x2="3.5" y2="12.5" stroke="black"></line>
+      </symbol>
+      <symbol id="highlight" viewBox="0 0 16 16">
+        <title>highlight batch</title>
+        <rect x="0.5" y="0.5" width="15" height="15" ry="3" rx="3" stroke="black" fill-opacity="0"></rect>
+        <path d="M 8 4 L 5 7 L 10 12 L 13 9" stroke="black" stroke-width="1.5" fill-opacity="0" stroke-linejoin="round"></path>
+        <path d="M 6 8 L 3 11 3 12 L 8 12 9 11 Z" stroke="black" stroke-width="1.5" fill-opacity="1" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="spinner" viewBox="-1 -1 12 12">
+        <circle cx="0" cy="5" r="1"></circle>
+        <circle cx="1.464" cy="1.464" r="1"></circle>
+        <circle cx="5" cy="0" r="1"></circle>
+        <circle cx="8.536" cy="1.464" r="1"></circle>
+        <circle cx="10" cy="5" r="1"></circle>
+        <circle cx="8.536" cy="8.536" r="1"></circle>
+        <circle cx="5" cy="10" r="1"></circle>
+        <circle cx="1.464" cy="8.536" r="1"></circle>
+      </symbol></defs></svg>
+    
+  
+  <header>
+    <div>
+      <a href="https://dbfiddle.uk/">db&lt;&gt;fiddle</a>
+      <select id="engine">
+        <option value="db2" data-separator=";">Db2</option>
+        <option value="firebird" data-separator=";">Firebird</option>
+        <option value="mariadb" data-separator=";">MariaDB</option>
+        <option value="mysql" data-separator=";" selected="">MySQL</option>
+        <option value="nodejs" data-separator=";">Node.js</option>
+        <option value="oracle" data-separator=";">Oracle</option>
+        <option value="postgres" data-separator=";">Postgres</option>
+        <option value="sqlserver" data-separator="^\s*go\s*$">SQL Server</option>
+        <option value="sqlite" data-separator=";">SQLite</option>
+        <option value="timescaledb" data-separator=";">TimescaleDB</option>
+        <option value="yugabytedb" data-separator=";">YugabyteDB</option>
+      </select>
+      <select class="version hidden" data-engine="db2">
+        <option value="11.1" selected="">Developer-C 11.1</option>
+      </select>
+      <select class="version hidden" data-engine="firebird">
+        <option value="3.0">3.0</option>
+        <option value="4.0" selected="">4.0</option>
+      </select>
+      <select class="version hidden" data-engine="mariadb">
+        <option value="10.2" disabled="">10.2</option>
+        <option value="10.3">10.3</option>
+        <option value="10.4">10.4</option>
+        <option value="10.5">10.5</option>
+        <option value="10.6">10.6</option>
+        <option value="10.7">10.7</option>
+        <option value="10.8">10.8</option>
+        <option value="10.9">10.9</option>
+        <option value="10.11">10.11</option>
+        <option value="11.4" selected="">11.4</option>
+      </select>
+      <select class="version" data-engine="mysql">
+        <option value="5.5">5.5</option>
+        <option value="5.6">5.6</option>
+        <option value="5.7">5.7</option>
+        <option value="8.0" selected="">8.0</option>
+        <option value="8.4">8.4</option>
+      </select>
+      <select class="version hidden" data-engine="nodejs">
+        <option value="18" selected="">18</option>
+      </select>
+      <select class="version hidden" data-engine="oracle">
+        <option value="11.2">11g Release 2</option>
+        <option value="18">18c</option>
+        <option value="21">21c</option>
+        <option value="23" selected="">23c</option>
+      </select>
+      <select class="version hidden" data-engine="postgres">
+        <option value="8.4" disabled="">8.4</option>
+        <option value="9.3">9.3</option>
+        <option value="9.4">9.4</option>
+        <option value="9.5">9.5</option>
+        <option value="9.6">9.6</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+        <option value="17" selected="">17</option>
+        <option value="18">18 beta 1</option>
+      </select>
+      <select class="version hidden" data-engine="sqlserver">
+        <option value="2012" disabled="">2012</option>
+        <option value="2014">2014</option>
+        <option value="2016">2016</option>
+        <option value="2017">2017</option>
+        <option value="2017l">2017 (Linux)</option>
+        <option value="2019">2019</option>
+        <option value="2019l">2019 (Linux)</option>
+        <option value="2022" selected="">2022</option>
+      </select>
+      <select class="version hidden" data-engine="sqlite">
+        <option value="3.8" disabled="">3.8</option>
+        <option value="3.16" disabled="">3.16</option>
+        <option value="3.27">3.27</option>
+        <option value="3.39" selected="">3.39</option>
+      </select>
+      <select class="version hidden" data-engine="timescaledb">
+        <option value="2.11">2.11</option>
+        <option value="2.14" selected="">2.14</option>
+      </select>
+      <select class="version hidden" data-engine="yugabytedb">
+        <option value="2.6">2.6</option>
+        <option value="2.8">2.8</option>
+        <option value="2.18" selected="">2.18</option>
+      </select>
+      <select class="sample hidden empty" data-engine="db2" data-version="11.1">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="firebird" data-version="3.0">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="firebird" data-version="4.0">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="10.2">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="10.3">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="10.4">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="10.5">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="10.6">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="10.7">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="10.8">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="10.9">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="10.11">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mariadb" data-version="11.4">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mysql" data-version="5.5">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mysql" data-version="5.6">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mysql" data-version="5.7">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample" data-engine="mysql" data-version="8.0">
+        <option value="" selected="">no sample DB</option>
+        <option value="sakila">Sakila</option>
+      </select>
+      <select class="sample hidden empty" data-engine="mysql" data-version="8.4">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="nodejs" data-version="18">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="oracle" data-version="11.2">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="oracle" data-version="18">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="oracle" data-version="21">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="oracle" data-version="23">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="8.4">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="9.3">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="9.4">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="9.5">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="9.6">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="10">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="11">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="12">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="13">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="14">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="15">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="16">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="17">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="postgres" data-version="18">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlserver" data-version="2012">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlserver" data-version="2014">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlserver" data-version="2016">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlserver" data-version="2017">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlserver" data-version="2017l">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden" data-engine="sqlserver" data-version="2019">
+        <option value="" selected="">no sample DB</option>
+        <option value="adventureworks">AdventureWorks</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlserver" data-version="2019l">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden" data-engine="sqlserver" data-version="2022">
+        <option value="" selected="">no sample DB</option>
+        <option value="adventureworks">AdventureWorks</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlite" data-version="3.8">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlite" data-version="3.16">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlite" data-version="3.27">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="sqlite" data-version="3.39">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="timescaledb" data-version="2.11">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="timescaledb" data-version="2.14">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="yugabytedb" data-version="2.6">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="yugabytedb" data-version="2.8">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <select class="sample hidden empty" data-engine="yugabytedb" data-version="2.18">
+        <option value="" selected="">no sample DB</option>
+      </select>
+      <button id="run" accesskey="r"><span>run</span><svg class="spinner"><use href="#spinner"></use></svg></button>
+      <button id="abort" accesskey="r"><span>abort</span></button>
+      <button id="markdown" accesskey="m">markdown</button>
+    </div>
+    <div>
+      <a href="https://github.com/sponsors/jackdouglas">donate</a>
+      <a href="https://topanswers.xyz/fiddle?q=2035">feedback</a>
+      <a href="https://topanswers.xyz/fiddle?q=2036">about</a>
+    </div>
+  </header>
+  <main>
+    <header>
+      <div>By using db&lt;&gt;fiddle, you agree to license everything you submit by <a href="https://creativecommons.org/publicdomain/zero/1.0/legalcode">Creative Commons CC0</a>.</div>
+    </header>
+    <div>
+      <div class="line">
+        <div class="icon plus" title="add batch"><svg><use href="#plus"></use></svg></div>
+        <div class="batch">
+          <div class="controls">
+            <div class="icon hamburger"><svg><use href="#hamburger"></use></svg></div>
+            <div class="icon remove hidden" title="remove batch"><svg><use href="#remove"></use></svg></div>
+            <div class="icon split hidden" title="split batch"><svg><use href="#split"></use></svg></div>
+            <div class="icon hide hidden" title="hide batch"><svg><use href="#hide"></use></svg></div>
+            <div class="icon highlight hidden" title="toggle highlight for batch"><svg><use href="#highlight"></use></svg></div>
+          </div>
+          <div class="io">
+            <div class="input" data-markdown="``` 
+CREATE TABLE clinics (
+    cid VARCHAR(50),
+    clinic_name VARCHAR(100),
+    city VARCHAR(50),
+    state VARCHAR(50),
+    country VARCHAR(50)
+);
+
+CREATE TABLE customer (
+    uid VARCHAR(50),
+    name VARCHAR(100),
+    mobile VARCHAR(20)
+);
+
+CREATE TABLE clinic_sales (
+    oid VARCHAR(50),
+    uid VARCHAR(50),
+    cid VARCHAR(50),
+    amount INT,
+    datetime DATETIME,
+    sales_channel VARCHAR(50)
+);
+
+CREATE TABLE expenses (
+    eid VARCHAR(50),
+    cid VARCHAR(50),
+    description VARCHAR(100),
+    amount INT,
+    datetime DATETIME
+);
+
+INSERT INTO clinics VALUES
+(&#39;c1&#39;,&#39;Clinic A&#39;,&#39;Hyderabad&#39;,&#39;Telangana&#39;,&#39;India&#39;),
+(&#39;c2&#39;,&#39;Clinic B&#39;,&#39;Bangalore&#39;,&#39;Karnataka&#39;,&#39;India&#39;);
+
+INSERT INTO customer VALUES
+(&#39;u1&#39;,&#39;John&#39;,&#39;999999&#39;),
+(&#39;u2&#39;,&#39;Sam&#39;,&#39;888888&#39;);
+
+INSERT INTO clinic_sales VALUES
+(&#39;o1&#39;,&#39;u1&#39;,&#39;c1&#39;,5000,&#39;2021-11-01 10:00:00&#39;,&#39;online&#39;),
+(&#39;o2&#39;,&#39;u2&#39;,&#39;c1&#39;,3000,&#39;2021-11-02 11:00:00&#39;,&#39;offline&#39;),
+(&#39;o3&#39;,&#39;u1&#39;,&#39;c2&#39;,7000,&#39;2021-11-03 12:00:00&#39;,&#39;online&#39;);
+
+INSERT INTO expenses VALUES
+(&#39;e1&#39;,&#39;c1&#39;,&#39;rent&#39;,2000,&#39;2021-11-01 09:00:00&#39;),
+(&#39;e2&#39;,&#39;c1&#39;,&#39;staff&#39;,1000,&#39;2021-11-02 09:00:00&#39;),
+(&#39;e3&#39;,&#39;c2&#39;,&#39;rent&#39;,3000,&#39;2021-11-03 09:00:00&#39;);
+
+SELECT 
+    sales_channel,
+    SUM(amount) AS total_revenue
+FROM clinic_sales
+WHERE YEAR(datetime) = 2021
+GROUP BY sales_channel;
+
+SELECT 
+    cs.uid,
+    c.name,
+    SUM(cs.amount) AS total_spent
+FROM clinic_sales cs
+JOIN customer c ON cs.uid = c.uid
+GROUP BY cs.uid, c.name
+ORDER BY total_spent DESC
+LIMIT 10;
+
+WITH revenue AS (
+    SELECT 
+        MONTH(datetime) AS month,
+        SUM(amount) AS total_revenue
+    FROM clinic_sales
+    GROUP BY MONTH(datetime)
+),
+expense_data AS (
+    SELECT 
+        MONTH(datetime) AS month,
+        SUM(amount) AS total_expense
+    FROM expenses
+    GROUP BY MONTH(datetime)
+)
+SELECT 
+    r.month,
+    r.total_revenue,
+    COALESCE(e.total_expense,0) AS total_expense,
+    (r.total_revenue - COALESCE(e.total_expense,0)) AS profit
+FROM revenue r
+LEFT JOIN expense_data e ON r.month = e.month;
+WITH profit_data AS (
+    SELECT 
+        c.city,
+        cs.cid,
+        SUM(cs.amount) - COALESCE(SUM(e.amount),0) AS profit
+    FROM clinic_sales cs
+    JOIN clinics c ON cs.cid = c.cid
+    LEFT JOIN expenses e ON cs.cid = e.cid
+    GROUP BY c.city, cs.cid
+),
+ranked AS (
+    SELECT *,
+           RANK() OVER (PARTITION BY city ORDER BY profit DESC) AS rnk
+    FROM profit_data
+)
+SELECT *
+FROM ranked
+WHERE rnk = 1;
+
+WITH profit_data AS (
+    SELECT 
+        c.state,
+        cs.cid,
+        SUM(cs.amount) - COALESCE(SUM(e.amount),0) AS profit
+    FROM clinic_sales cs
+    JOIN clinics c ON cs.cid = c.cid
+    LEFT JOIN expenses e ON cs.cid = e.cid
+    GROUP BY c.state, cs.cid
+),
+ranked AS (
+    SELECT *,
+           DENSE_RANK() OVER (PARTITION BY state ORDER BY profit ASC) AS rnk
+    FROM profit_data
+)
+SELECT *
+FROM ranked
+WHERE rnk = 2;
+```
+"><div class="cm-editor ͼ1 ͼ2 ͼ4"><div class="cm-announced" aria-live="polite"></div><div tabindex="-1" class="cm-scroller"><div class="cm-gutters" aria-hidden="true" style="min-height: 2256.54px; position: sticky;"><div class="cm-gutter cm-lineNumbers"><div class="cm-gutterElement" style="height: 0px; visibility: hidden; pointer-events: none;">999</div><div class="cm-gutterElement cm-activeLineGutter" style="height: 18.1979px;">1</div><div class="cm-gutterElement" style="height: 18.1979px;">2</div><div class="cm-gutterElement" style="height: 18.1979px;">3</div><div class="cm-gutterElement" style="height: 18.1979px;">4</div><div class="cm-gutterElement" style="height: 18.1979px;">5</div><div class="cm-gutterElement" style="height: 18.1979px;">6</div><div class="cm-gutterElement" style="height: 18.1979px;">7</div><div class="cm-gutterElement" style="height: 18.1979px;">8</div><div class="cm-gutterElement" style="height: 18.1979px;">9</div><div class="cm-gutterElement" style="height: 18.1979px;">10</div><div class="cm-gutterElement" style="height: 18.1979px;">11</div><div class="cm-gutterElement" style="height: 18.1979px;">12</div><div class="cm-gutterElement" style="height: 18.1979px;">13</div><div class="cm-gutterElement" style="height: 18.1979px;">14</div><div class="cm-gutterElement" style="height: 18.1979px;">15</div><div class="cm-gutterElement" style="height: 18.1979px;">16</div><div class="cm-gutterElement" style="height: 18.1979px;">17</div><div class="cm-gutterElement" style="height: 18.1979px;">18</div><div class="cm-gutterElement" style="height: 18.1979px;">19</div><div class="cm-gutterElement" style="height: 18.1979px;">20</div><div class="cm-gutterElement" style="height: 18.1979px;">21</div><div class="cm-gutterElement" style="height: 18.1979px;">22</div><div class="cm-gutterElement" style="height: 18.1979px;">23</div><div class="cm-gutterElement" style="height: 18.1979px;">24</div><div class="cm-gutterElement" style="height: 18.1979px;">25</div><div class="cm-gutterElement" style="height: 18.1979px;">26</div><div class="cm-gutterElement" style="height: 18.1979px;">27</div><div class="cm-gutterElement" style="height: 18.1979px;">28</div><div class="cm-gutterElement" style="height: 18.1979px;">29</div><div class="cm-gutterElement" style="height: 18.1979px;">30</div><div class="cm-gutterElement" style="height: 18.1979px;">31</div><div class="cm-gutterElement" style="height: 18.1979px;">32</div><div class="cm-gutterElement" style="height: 18.1979px;">33</div><div class="cm-gutterElement" style="height: 18.1979px;">34</div><div class="cm-gutterElement" style="height: 18.1979px;">35</div><div class="cm-gutterElement" style="height: 18.1979px;">36</div><div class="cm-gutterElement" style="height: 18.1979px;">37</div><div class="cm-gutterElement" style="height: 18.1979px;">38</div><div class="cm-gutterElement" style="height: 18.1979px;">39</div><div class="cm-gutterElement" style="height: 18.1979px;">40</div><div class="cm-gutterElement" style="height: 18.1979px;">41</div><div class="cm-gutterElement" style="height: 18.1979px;">42</div><div class="cm-gutterElement" style="height: 18.1979px;">43</div><div class="cm-gutterElement" style="height: 18.1979px;">44</div><div class="cm-gutterElement" style="height: 18.1979px;">45</div><div class="cm-gutterElement" style="height: 18.1979px;">46</div><div class="cm-gutterElement" style="height: 18.1979px;">47</div><div class="cm-gutterElement" style="height: 18.1979px;">48</div><div class="cm-gutterElement" style="height: 18.1979px;">49</div><div class="cm-gutterElement" style="height: 18.1979px;">50</div><div class="cm-gutterElement" style="height: 18.1979px;">51</div><div class="cm-gutterElement" style="height: 18.1979px;">52</div><div class="cm-gutterElement" style="height: 18.1979px;">53</div><div class="cm-gutterElement" style="height: 18.1979px;">54</div><div class="cm-gutterElement" style="height: 18.1979px;">55</div><div class="cm-gutterElement" style="height: 18.1979px;">56</div><div class="cm-gutterElement" style="height: 18.1979px;">57</div><div class="cm-gutterElement" style="height: 18.1979px;">58</div><div class="cm-gutterElement" style="height: 18.1979px;">59</div><div class="cm-gutterElement" style="height: 18.1979px;">60</div><div class="cm-gutterElement" style="height: 18.1979px;">61</div><div class="cm-gutterElement" style="height: 18.1979px;">62</div><div class="cm-gutterElement" style="height: 18.1979px;">63</div><div class="cm-gutterElement" style="height: 18.1979px;">64</div><div class="cm-gutterElement" style="height: 18.1979px;">65</div><div class="cm-gutterElement" style="height: 18.1979px;">66</div><div class="cm-gutterElement" style="height: 18.1979px;">67</div><div class="cm-gutterElement" style="height: 18.1979px;">68</div><div class="cm-gutterElement" style="height: 18.1979px;">69</div><div class="cm-gutterElement" style="height: 18.1979px;">70</div><div class="cm-gutterElement" style="height: 18.1979px;">71</div><div class="cm-gutterElement" style="height: 18.1979px;">72</div><div class="cm-gutterElement" style="height: 18.1979px;">73</div><div class="cm-gutterElement" style="height: 18.1979px;">74</div><div class="cm-gutterElement" style="height: 18.1979px;">75</div><div class="cm-gutterElement" style="height: 18.1979px;">76</div><div class="cm-gutterElement" style="height: 18.1979px;">77</div><div class="cm-gutterElement" style="height: 18.1979px;">78</div><div class="cm-gutterElement" style="height: 18.1979px;">79</div><div class="cm-gutterElement" style="height: 18.1979px;">80</div><div class="cm-gutterElement" style="height: 18.1979px;">81</div><div class="cm-gutterElement" style="height: 18.1979px;">82</div><div class="cm-gutterElement" style="height: 18.1979px;">83</div><div class="cm-gutterElement" style="height: 18.1979px;">84</div><div class="cm-gutterElement" style="height: 18.1979px;">85</div><div class="cm-gutterElement" style="height: 18.1979px;">86</div><div class="cm-gutterElement" style="height: 18.1979px;">87</div><div class="cm-gutterElement" style="height: 18.1979px;">88</div><div class="cm-gutterElement" style="height: 18.1979px;">89</div></div><div class="cm-gutter cm-foldGutter"><div class="cm-gutterElement" style="height: 0px; visibility: hidden; pointer-events: none;"><span title="Unfold line">›</span></div><div class="cm-gutterElement cm-activeLineGutter" style="height: 18.1979px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 127.385px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 90.9896px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 145.583px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 127.385px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 54.5938px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 54.5938px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 72.7917px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 72.7917px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 109.188px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 163.781px;"><span title="Fold line">⌄</span></div><div class="cm-gutterElement" style="height: 18.1979px; margin-top: 363.958px;"><span title="Fold line">⌄</span></div></div></div><div spellcheck="false" autocorrect="off" autocapitalize="off" writingsuggestions="false" translate="no" contenteditable="true" class="cm-content" role="textbox" aria-multiline="true" data-language="sql" style="tab-size: 4;"><div class="cm-activeLine cm-line"><span class="ͼb">CREATE</span> <span class="ͼb">TABLE</span> clinics (</div><div class="cm-line">    cid <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>),</div><div class="cm-line">    clinic_name <span class="ͼi">VARCHAR</span>(<span class="ͼd">100</span>),</div><div class="cm-line">    city <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>),</div><div class="cm-line">    <span class="ͼb">state</span> <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>),</div><div class="cm-line">    country <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>)</div><div class="cm-line">);</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">CREATE</span> <span class="ͼb">TABLE</span> customer (</div><div class="cm-line">    uid <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>),</div><div class="cm-line">    name <span class="ͼi">VARCHAR</span>(<span class="ͼd">100</span>),</div><div class="cm-line">    mobile <span class="ͼi">VARCHAR</span>(<span class="ͼd">20</span>)</div><div class="cm-line">);</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">CREATE</span> <span class="ͼb">TABLE</span> clinic_sales (</div><div class="cm-line">    oid <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>),</div><div class="cm-line">    uid <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>),</div><div class="cm-line">    cid <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>),</div><div class="cm-line">    amount <span class="ͼi">INT</span>,</div><div class="cm-line">    <span class="ͼi">datetime</span> <span class="ͼi">DATETIME</span>,</div><div class="cm-line">    sales_channel <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>)</div><div class="cm-line">);</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">CREATE</span> <span class="ͼb">TABLE</span> expenses (</div><div class="cm-line">    eid <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>),</div><div class="cm-line">    cid <span class="ͼi">VARCHAR</span>(<span class="ͼd">50</span>),</div><div class="cm-line">    description <span class="ͼi">VARCHAR</span>(<span class="ͼd">100</span>),</div><div class="cm-line">    amount <span class="ͼi">INT</span>,</div><div class="cm-line">    <span class="ͼi">datetime</span> <span class="ͼi">DATETIME</span></div><div class="cm-line">);</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">INSERT</span> <span class="ͼb">INTO</span> clinics <span class="ͼb">VALUES</span></div><div class="cm-line">(<span class="ͼe">'c1'</span>,<span class="ͼe">'Clinic A'</span>,<span class="ͼe">'Hyderabad'</span>,<span class="ͼe">'Telangana'</span>,<span class="ͼe">'India'</span>),</div><div class="cm-line">(<span class="ͼe">'c2'</span>,<span class="ͼe">'Clinic B'</span>,<span class="ͼe">'Bangalore'</span>,<span class="ͼe">'Karnataka'</span>,<span class="ͼe">'India'</span>);</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">INSERT</span> <span class="ͼb">INTO</span> customer <span class="ͼb">VALUES</span></div><div class="cm-line">(<span class="ͼe">'u1'</span>,<span class="ͼe">'John'</span>,<span class="ͼe">'999999'</span>),</div><div class="cm-line">(<span class="ͼe">'u2'</span>,<span class="ͼe">'Sam'</span>,<span class="ͼe">'888888'</span>);</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">INSERT</span> <span class="ͼb">INTO</span> clinic_sales <span class="ͼb">VALUES</span></div><div class="cm-line">(<span class="ͼe">'o1'</span>,<span class="ͼe">'u1'</span>,<span class="ͼe">'c1'</span>,<span class="ͼd">5000</span>,<span class="ͼe">'2021-11-01 10:00:00'</span>,<span class="ͼe">'online'</span>),</div><div class="cm-line">(<span class="ͼe">'o2'</span>,<span class="ͼe">'u2'</span>,<span class="ͼe">'c1'</span>,<span class="ͼd">3000</span>,<span class="ͼe">'2021-11-02 11:00:00'</span>,<span class="ͼe">'offline'</span>),</div><div class="cm-line">(<span class="ͼe">'o3'</span>,<span class="ͼe">'u1'</span>,<span class="ͼe">'c2'</span>,<span class="ͼd">7000</span>,<span class="ͼe">'2021-11-03 12:00:00'</span>,<span class="ͼe">'online'</span>);</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">INSERT</span> <span class="ͼb">INTO</span> expenses <span class="ͼb">VALUES</span></div><div class="cm-line">(<span class="ͼe">'e1'</span>,<span class="ͼe">'c1'</span>,<span class="ͼe">'rent'</span>,<span class="ͼd">2000</span>,<span class="ͼe">'2021-11-01 09:00:00'</span>),</div><div class="cm-line">(<span class="ͼe">'e2'</span>,<span class="ͼe">'c1'</span>,<span class="ͼe">'staff'</span>,<span class="ͼd">1000</span>,<span class="ͼe">'2021-11-02 09:00:00'</span>),</div><div class="cm-line">(<span class="ͼe">'e3'</span>,<span class="ͼe">'c2'</span>,<span class="ͼe">'rent'</span>,<span class="ͼd">3000</span>,<span class="ͼe">'2021-11-03 09:00:00'</span>);</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">SELECT</span> </div><div class="cm-line">    sales_channel,</div><div class="cm-line">    <span class="ͼb">SUM</span>(amount) <span class="ͼb">AS</span> total_revenue</div><div class="cm-line"><span class="ͼb">FROM</span> clinic_sales</div><div class="cm-line"><span class="ͼb">WHERE</span> <span class="ͼb">YEAR</span>(<span class="ͼi">datetime</span>) = <span class="ͼd">2021</span></div><div class="cm-line"><span class="ͼb">GROUP</span> <span class="ͼb">BY</span> sales_channel;</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">SELECT</span> </div><div class="cm-line">    cs.uid,</div><div class="cm-line">    c.name,</div><div class="cm-line">    <span class="ͼb">SUM</span>(cs.amount) <span class="ͼb">AS</span> total_spent</div><div class="cm-line"><span class="ͼb">FROM</span> clinic_sales cs</div><div class="cm-line"><span class="ͼb">JOIN</span> customer c <span class="ͼb">ON</span> cs.uid = c.uid</div><div class="cm-line"><span class="ͼb">GROUP</span> <span class="ͼb">BY</span> cs.uid, c.name</div><div class="cm-line"><span class="ͼb">ORDER</span> <span class="ͼb">BY</span> total_spent <span class="ͼb">DESC</span></div><div class="cm-line"><span class="ͼb">LIMIT</span> <span class="ͼd">10</span>;</div><div class="cm-line"><br></div><div class="cm-line"><span class="ͼb">WITH</span> revenue <span class="ͼb">AS</span> (</div><div class="cm-line">    <span class="ͼb">SELECT</span> </div><div class="cm-line">        <span class="ͼb">MONTH</span>(<span class="ͼi">datetime</span>) <span class="ͼb">AS</span> <span class="ͼb">month</span>,</div><div class="cm-line">        <span class="ͼb">SUM</span>(amount) <span class="ͼb">AS</span> total_revenue</div><div class="cm-line">    <span class="ͼb">FROM</span> clinic_sales</div><div class="cm-line">    <span class="ͼb">GROUP</span> <span class="ͼb">BY</span> <span class="ͼb">MONTH</span>(<span class="ͼi">datetime</span>)</div><div class="cm-line">),</div><div class="cm-line">expense_data <span class="ͼb">AS</span> (</div><div class="cm-line">    <span class="ͼb">SELECT</span> </div><div class="cm-line">        <span class="ͼb">MONTH</span>(<span class="ͼi">datetime</span>) <span class="ͼb">AS</span> <span class="ͼb">month</span>,</div><div class="cm-line">        <span class="ͼb">SUM</span>(amount) <span class="ͼb">AS</span> total_expense</div><div class="cm-line">    <span class="ͼb">FROM</span> expenses</div><div class="cm-line">    <span class="ͼb">GROUP</span> <span class="ͼb">BY</span> <span class="ͼb">MONTH</span>(<span class="ͼi">datetime</span>)</div><div class="cm-line">)</div><div class="cm-line"><span class="ͼb">SELECT</span> </div><div class="cm-line">    r.month,</div><div class="cm-line">    r.total_revenue,</div><div class="cm-line">    <span class="ͼb">COALESCE</span>(e.total_expense,<span class="ͼd">0</span>) <span class="ͼb">AS</span> total_expense,</div><div class="cm-line">    (r.total_revenue - <span class="ͼb">COALESCE</span>(e.total_expense,<span class="ͼd">0</span>)) <span class="ͼb">AS</span> profit</div><div class="cm-line"><span class="ͼb">FROM</span> revenue r</div><div class="cm-line"><span class="ͼb">LEFT</span> <span class="ͼb">JOIN</span> expense_data e <span class="ͼb">ON</span> r.month = e.month;</div><div class="cm-line"><span class="ͼb">WITH</span> profit_data <span class="ͼb">AS</span> (</div><div class="cm-line">    <span class="ͼb">SELECT</span> </div><div class="cm-gap" style="height: 636.927px;"></div></div><div class="cm-layer cm-layer-above cm-cursorLayer" aria-hidden="true" style="z-index: 150; animation-duration: 1200ms;"><div class="cm-cursor cm-cursor-primary" style="left: 45.4479px; top: 1.33337px; height: 15.3333px;"></div></div><div class="cm-layer cm-selectionLayer" aria-hidden="true" style="z-index: -2;"></div></div></div></div>
+            <div class="output" data-markdown="
+
+
+
+
+&gt; ``` status
+&gt; Records: 2  Duplicates: 0  Warnings: 0
+&gt; ```
+
+
+&gt; ``` status
+&gt; Records: 2  Duplicates: 0  Warnings: 0
+&gt; ```
+
+
+&gt; ``` status
+&gt; Records: 3  Duplicates: 0  Warnings: 0
+&gt; ```
+
+
+&gt; ``` status
+&gt; Records: 3  Duplicates: 0  Warnings: 0
+&gt; ```
+
+| sales\_channel | total\_revenue |
+|:--------------|--------------:|
+| online | 12000 |
+| offline | 3000 |
+
+| uid | name | total\_spent |
+|:----|:-----|------------:|
+| u1 | John | 12000 |
+| u2 | Sam | 3000 |
+
+| month | total\_revenue | total\_expense | profit |
+|------:|--------------:|--------------:|-------:|
+| 11 | 15000 | 6000 | 9000 |
+
+| city | cid | profit | rnk |
+|:-----|:----|-------:|----:|
+| Bangalore | c2 | 4000 | 1 |
+| Hyderabad | c1 | 10000 | 1 |
+
+| state | cid | profit | rnk |
+|:------|:----|-------:|----:|
+
+"><blockquote>
+<pre><code class="language-status">Records: 2  Duplicates: 0  Warnings: 0
+</code></pre>
+</blockquote>
+<blockquote>
+<pre><code class="language-status">Records: 2  Duplicates: 0  Warnings: 0
+</code></pre>
+</blockquote>
+<blockquote>
+<pre><code class="language-status">Records: 3  Duplicates: 0  Warnings: 0
+</code></pre>
+</blockquote>
+<blockquote>
+<pre><code class="language-status">Records: 3  Duplicates: 0  Warnings: 0
+</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">sales_channel</th>
+<th style="text-align:right">total_revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">online</td>
+<td style="text-align:right">12000</td>
+</tr>
+<tr>
+<td style="text-align:left">offline</td>
+<td style="text-align:right">3000</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">uid</th>
+<th style="text-align:left">name</th>
+<th style="text-align:right">total_spent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">u1</td>
+<td style="text-align:left">John</td>
+<td style="text-align:right">12000</td>
+</tr>
+<tr>
+<td style="text-align:left">u2</td>
+<td style="text-align:left">Sam</td>
+<td style="text-align:right">3000</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">month</th>
+<th style="text-align:right">total_revenue</th>
+<th style="text-align:right">total_expense</th>
+<th style="text-align:right">profit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">11</td>
+<td style="text-align:right">15000</td>
+<td style="text-align:right">6000</td>
+<td style="text-align:right">9000</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">city</th>
+<th style="text-align:left">cid</th>
+<th style="text-align:right">profit</th>
+<th style="text-align:right">rnk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Bangalore</td>
+<td style="text-align:left">c2</td>
+<td style="text-align:right">4000</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:left">Hyderabad</td>
+<td style="text-align:left">c1</td>
+<td style="text-align:right">10000</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">state</th>
+<th style="text-align:left">cid</th>
+<th style="text-align:right">profit</th>
+<th style="text-align:right">rnk</th>
+</tr>
+</thead>
+</table>
+</div>
+          </div>
+        </div>
+        <div class="icon show" title="show hidden batches"><svg><use href="#show"></use></svg></div>
+        <div class="icon plus" title="add batch"><svg><use href="#plus"></use></svg></div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div><a href="https://dbfiddle.uk/">db&lt;&gt;fiddle</a> © 2017-2026 Jack Douglas</div>
+    <div><a href="https://twitter.com/dbfiddleuk">twitter</a></div>
+  </footer>
+
+<svg id="SvgjsSvg1001" width="2" height="0" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.com/svgjs" style="overflow: hidden; top: -100%; left: -100%; position: absolute; opacity: 0;"><defs id="SvgjsDefs1002"></defs><polyline id="SvgjsPolyline1003" points="0,0"></polyline><path id="SvgjsPath1004" d="M0 0 "></path></svg></body></html>
